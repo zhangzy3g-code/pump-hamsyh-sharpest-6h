@@ -26,7 +26,9 @@
 // Marks use curve reserves net of the 125 bps curve fees, slippage
 // tolerance is wide so two-slot latency cannot strand a position,
 // and there is no clock or randomness, so identical tapes produce
-// identical orders.
+// identical orders. A refused or failed buy is never retried: fresh
+// launches are plentiful, and every retry would burn a transaction
+// fee for a mint whose best entry window has already passed.
 
 import {
   BPS,
